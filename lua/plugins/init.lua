@@ -131,10 +131,7 @@ return {
         sync_root_with_cwd = true,
         hijack_directories = { auto_open = true },
         renderer = {
-          -- Static "<logo> nvim" header on the tree's own first line.
-          root_folder_label = function()
-            return " nvim"
-          end,
+          root_folder_label = ":t",
         },
         view = {
           side = "left"

@@ -31,6 +31,9 @@ M.base46 = {
 
 		-- Terminal panes (see autocmds.lua) share the sidebar's darker bg.
 		TermNormal = { bg = "darker_black" },
+
+		-- Header drawn in the tabline's NvimTree offset (see autocmds.lua).
+		NvimTreeHeader = { fg = "green", bg = "darker_black", bold = true },
 	},
 }
 

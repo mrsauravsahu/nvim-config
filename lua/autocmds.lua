@@ -66,3 +66,24 @@ vim.api.nvim_create_autocmd("QuitPre", {
     require("custom.terminals").close_all { silent = true }
   end,
 })
+
+-- The blank cell above NvimTree is NvChad's tabufline "treeOffset" (it pads the
+-- tabline to the tree's width). Put "<logo> nvim" there instead of spaces.
+vim.api.nvim_create_autocmd("VimEnter", {
+  desc = "Header text in the tabline's NvimTree offset",
+  callback = function()
+    local m = require "nvchad.tabufline.modules"
+    m.treeOffset = function()
+      for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        if vim.bo[vim.api.nvim_win_get_buf(win)].ft == "NvimTree" then
+          local w = vim.api.nvim_win_get_width(win)
+          local label = " nvim"
+          local pad = string.rep(" ", math.max(w - vim.fn.strdisplaywidth(label), 0))
+          return "%#NvimTreeHeader#" .. label .. pad .. "%#NvimTreeWinSeparator#│"
+        end
+      end
+      return ""
+    end
+    vim.cmd "redrawtabline"
+  end,
+})
