@@ -33,7 +33,8 @@ M.base46 = {
 		TermNormal = { bg = "darker_black" },
 
 		-- Header drawn in the tabline's NvimTree offset (see M.ui below).
-		NvimTreeHeader = { fg = "green", bg = "darker_black", bold = true },
+		NvimTreeHeader = { fg = "white", bg = "darker_black", bold = true },
+		NvimTreeHeaderIcon = { fg = "green", bg = "darker_black", bold = true },
 	},
 }
 
@@ -48,9 +49,10 @@ M.ui = {
 				for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
 					if vim.bo[vim.api.nvim_win_get_buf(win)].ft == "NvimTree" then
 						local w = vim.api.nvim_win_get_width(win)
-						local label = " nvim"
-						local pad = string.rep(" ", math.max(w - vim.fn.strdisplaywidth(label), 0))
-						return "%#NvimTreeHeader#" .. label .. pad .. "%#NvimTreeWinSeparator#│"
+						local icon, label = " \u{e6ae} ", "nvim" -- nf-custom-neovim
+						local pad = string.rep(" ", math.max(w - vim.fn.strdisplaywidth(icon .. label), 0))
+						return "%#NvimTreeHeaderIcon#" .. icon .. "%#NvimTreeHeader#" .. label .. pad
+							.. "%#NvimTreeWinSeparator#│"
 					end
 				end
 				return ""
