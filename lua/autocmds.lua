@@ -52,8 +52,13 @@ vim.api.nvim_create_autocmd("BufDelete", {
           return
         end
       end
+      -- Closing several files at once queues one callback per buffer; once the
+      -- first has opened NvDash, the rest must not open it again.
+      if vim.api.nvim_get_current_buf() == vim.g.nvdash_buf then
+        return
+      end
       require("custom.terminals").focus_editor_win()
-      if vim.bo.buftype ~= "terminal" then
+      if vim.bo.buftype ~= "terminal" and vim.api.nvim_get_current_buf() ~= vim.g.nvdash_buf then
         require("nvchad.nvdash").open()
       end
     end)
