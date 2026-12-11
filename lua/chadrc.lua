@@ -32,17 +32,32 @@ M.base46 = {
 		-- Terminal panes (see autocmds.lua) share the sidebar's darker bg.
 		TermNormal = { bg = "darker_black" },
 
-		-- Header drawn in the tabline's NvimTree offset (see autocmds.lua).
+		-- Header drawn in the tabline's NvimTree offset (see M.ui below).
 		NvimTreeHeader = { fg = "green", bg = "darker_black", bold = true },
 	},
 }
 
 M.nvdash = { load_on_startup = true }
--- M.ui = {
---       tabufline = {
---          lazyload = false
---      }
--- }
+
+M.ui = {
+	tabufline = {
+		modules = {
+			-- NvChad pads the tabline to the tree's width with blanks above
+			-- NvimTree; draw "<logo> nvim" in that cell instead.
+			treeOffset = function()
+				for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+					if vim.bo[vim.api.nvim_win_get_buf(win)].ft == "NvimTree" then
+						local w = vim.api.nvim_win_get_width(win)
+						local label = " nvim"
+						local pad = string.rep(" ", math.max(w - vim.fn.strdisplaywidth(label), 0))
+						return "%#NvimTreeHeader#" .. label .. pad .. "%#NvimTreeWinSeparator#│"
+					end
+				end
+				return ""
+			end,
+		},
+	},
+}
 
 require "custom.init"
 
