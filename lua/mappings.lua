@@ -104,8 +104,12 @@ map({"n", "i", "t"}, "<A-l>", function() require("custom.terminals").resize(-5) 
 -- NvDash opens (logic in custom/buffers.lua).
 map({"n", "i", "t"}, "<A-w>", function() require("custom.buffers").delete() end,
   { silent = true, noremap = true, nowait = true, desc = "Close current buffer" })
-map({"n", "i", "t"}, "<A-k>w", function() require("custom.buffers").delete_all() end,
-  { silent = true, noremap = true, desc = "Close all buffers" })
+-- Both spellings: Option held for both keys sends <A-k><A-w>; Option then
+-- plain w sends <A-k>w.
+for _, lhs in ipairs { "<A-k><A-w>", "<A-k>w" } do
+  map({"n", "i", "t"}, lhs, function() require("custom.buffers").delete_all() end,
+    { silent = true, noremap = true, desc = "Close all buffers" })
+end
 
 -- A-q: centered Quit/Cancel dialog; Quit closes every terminal, then quits nvim
 map(
