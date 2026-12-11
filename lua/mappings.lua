@@ -93,10 +93,19 @@ map({"n", "i", "t"}, "<A-h>", function() require("custom.terminals").toggle_half
   vim.tbl_extend("force", terminal_opts, { desc = "Toggle half horizontal terminal" }))
 map({"n", "i", "t"}, "<A-j>", function() require("custom.terminals").toggle_full() end,
   vim.tbl_extend("force", terminal_opts, { desc = "Toggle full horizontal terminal" }))
+-- No nowait on A-k: it is also the prefix of the A-k w chord below, so nvim
+-- waits 'timeoutlen' for the next key before resizing.
 map({"n", "i", "t"}, "<A-k>", function() require("custom.terminals").resize(5) end,
-  vim.tbl_extend("force", terminal_opts, { desc = "Increase terminal height" }))
+  vim.tbl_extend("force", terminal_opts, { nowait = false, desc = "Increase terminal height" }))
 map({"n", "i", "t"}, "<A-l>", function() require("custom.terminals").resize(-5) end,
   vim.tbl_extend("force", terminal_opts, { desc = "Decrease terminal height" }))
+
+-- A-w: close the current buffer (window stays); A-k w: close all buffers, then
+-- NvDash opens (logic in custom/buffers.lua).
+map({"n", "i", "t"}, "<A-w>", function() require("custom.buffers").delete() end,
+  { silent = true, noremap = true, nowait = true, desc = "Close current buffer" })
+map({"n", "i", "t"}, "<A-k>w", function() require("custom.buffers").delete_all() end,
+  { silent = true, noremap = true, desc = "Close all buffers" })
 
 -- A-q: centered Quit/Cancel dialog; Quit closes every terminal, then quits nvim
 map(

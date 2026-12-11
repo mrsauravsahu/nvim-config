@@ -61,4 +61,20 @@ function M.delete(arg, force)
   vim.cmd((force and "bdelete! " or "bdelete ") .. buf)
 end
 
+-- Close every file buffer. Unsaved ones are kept (and reported); once the last
+-- file is gone the BufDelete autocmd in autocmds.lua opens NvDash.
+function M.delete_all()
+  local kept = 0
+  for _, buf in ipairs(listed_files()) do
+    if vim.bo[buf].modified then
+      kept = kept + 1
+    else
+      M.delete(tostring(buf))
+    end
+  end
+  if kept > 0 then
+    vim.notify(kept .. " unsaved buffer(s) kept", vim.log.levels.WARN)
+  end
+end
+
 return M
