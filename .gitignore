@@ -5,3 +5,4 @@ tmp
 *.envrc
 playground/
 /w
+.claude/worktrees
